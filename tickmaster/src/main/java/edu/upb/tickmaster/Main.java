@@ -1,12 +1,23 @@
 package edu.upb.tickmaster;
 
+import edu.upb.tickmaster.db.Database;
+import edu.upb.tickmaster.db.DatabaseConfig;
 import edu.upb.tickmaster.grpc.ProtoServer;
 import edu.upb.tickmaster.httpserver.ApacheServer;
 
 import java.io.IOException;
+import java.sql.SQLException;
 
 public class Main {
     public static void main(String[] args) throws IOException, InterruptedException {
+        Database database = new Database(DatabaseConfig.fromEnv());
+        try {
+            database.verifyConnection();
+            System.out.println("-------- PostgreSQL connected: " + database.configSummary() + " ---------");
+        } catch (SQLException e) {
+            throw new IllegalStateException("Could not connect to PostgreSQL. Set DB_HOST/DB_PORT/DB_NAME/DB_USER/DB_PASSWORD if needed.", e);
+        }
+
         ApacheServer apacheServer = new ApacheServer();
         apacheServer.start();
         System.out.println("-------- TickMaster started 1.0 ---------");

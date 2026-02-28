@@ -9,7 +9,7 @@ public class ProductoServiceImpl extends edu.upb.tickmaster.grpc.ProductoService
     public void registrarProducto(edu.upb.tickmaster.grpc.ProductoRequest request, StreamObserver<edu.upb.tickmaster.grpc.ProductoResponse> responseObserver) {
         System.out.println(request.toString());
 
-        ProductoResponse response = ProductoResponse.newBuilder()
+        edu.upb.tickmaster.grpc.ProductoResponse response = edu.upb.tickmaster.grpc.ProductoResponse.newBuilder()
                 .setCodigoRespuesta("201_CREATED")
                 .setMensaje("Producto " + request.getNombre() + " registrado con éxito.")
                 .setTimestamp(Instant.now().toString())
