@@ -12,6 +12,8 @@ service ProductoService {
   rpc registrarProducto (ProductoRequest) returns (ProductoResponse);
 
   rpc obtenerProducto (IdRequest) returns (ProductoRequest);
+
+  rpc registrarCompra (CompraRequest) returns (CompraResponse);
 }
 
 
@@ -39,4 +41,16 @@ message ProductoResponse {
 
 message IdRequest {
   string id = 1;
+}
+
+message CompraRequest {
+  int32 cantidad_boletos = 1;
+  string nombre_cliente = 2;
+}
+
+message CompraResponse {
+  string codigo_respuesta = 1;
+  string mensaje = 2;
+  string timestamp = 3;
+  int64 compra_id = 4;
 }
